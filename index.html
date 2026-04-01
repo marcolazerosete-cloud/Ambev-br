@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baixe o Aplicativo Ambev</title>
+    <style>
+        :root {
+            --ambev-yellow: #ffcc00;
+            --ambev-dark: #1a1a1a;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--ambev-dark);
+            color: var(--text-white);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 400px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.02);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 16px;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--ambev-yellow);
+            color: var(--ambev-dark);
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        /* Botão de destaque para o APK da sua pasta */
+        .btn-apk-folder {
+            background-color: #ffffff;
+            color: #000;
+            border: 2px solid var(--ambev-yellow);
+        }
+
+        .btn-download:hover {
+            transform: scale(1.03);
+            background-color: #e6b800;
+        }
+
+        .footer {
+            margin-top: 40px;
+            font-size: 12px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div style="font-size: 40px; font-weight: bold; color: var(--ambev-yellow); margin-bottom: 20px;">AMBEV</div>
+        
+        <h1>Instalação Direta</h1>
+        <p>Clique no botão abaixo para baixar o instalador oficial da nossa pasta segura.</p>
+
+        <a href="SUA_PASTA/Ambev.apk" class="btn-download btn-apk-folder" download>
+            <span>📥 Baixar Instalador APK</span>
+        </a>
+
+        <div style="margin: 20px 0; opacity: 0.3;">——— ou ———</div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.beesecommerce.bees.br" class="btn-download" target="_blank" style="font-size: 14px; opacity: 0.9;">
+            <span>Ir para Google Play</span>
+        </a>
+
+        <div class="footer">
+            &copy; 2024 Ambev - Versão Direta do Servidor
+        </div>
+    </div>
+
+</body>
+</html>
