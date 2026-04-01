@@ -1,103 +1,221 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baixe o Aplicativo Ambev</title>
-    <style>
-        :root {
-            --ambev-yellow: #ffcc00;
-            --ambev-dark: #1a1a1a;
-            --text-white: #ffffff;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Ambev - Comodato e Identificação</title>
+  <style>
+    :root {
+      --ambev-blue: #004080;
+      --ambev-yellow: #ffcc00;
+      --gray-bg: #f4f4f4;
+      --text-dark: #333;
+      --alert-bg: #fff3cd;
+      --alert-text: #856404;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: var(--ambev-dark);
-            color: var(--text-white);
-            text-align: center;
-        }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--gray-bg);
+    }
 
-        .container {
-            max-width: 400px;
-            padding: 20px;
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 15px;
-            background: rgba(255,255,255,0.02);
-        }
+    header {
+      background-color: var(--ambev-blue);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
 
-        h1 {
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
+    .hero {
+      background-color: #fff;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--ambev-yellow);
+    }
 
-        p {
-            font-size: 16px;
-            opacity: 0.8;
-            margin-bottom: 30px;
-        }
+    .aviso-importante {
+      background-color: var(--alert-bg);
+      color: var(--alert-text);
+      padding: 15px;
+      margin: 15px auto;
+      max-width: 95%;
+      border-radius: 8px;
+      border: 1px solid #ffeeba;
+      text-align: center;
+      font-weight: bold;
+      font-size: 14px;
+    }
 
-        .btn-download {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background-color: var(--ambev-yellow);
-            color: var(--ambev-dark);
-            text-decoration: none;
-            padding: 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            margin-bottom: 15px;
-            transition: transform 0.2s, background-color 0.2s;
-        }
+    .container {
+      max-width: 95%;
+      margin: 10px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
 
-        /* Botão de destaque para o APK da sua pasta */
-        .btn-apk-folder {
-            background-color: #ffffff;
-            color: #000;
-            border: 2px solid var(--ambev-yellow);
-        }
+    h2 {
+      color: var(--ambev-blue);
+      border-left: 6px solid var(--ambev-yellow);
+      padding-left: 10px;
+      margin-top: 20px;
+      font-size: 18px;
+    }
 
-        .btn-download:hover {
-            transform: scale(1.03);
-            background-color: #e6b800;
-        }
+    .info-card {
+      background: #fdfdfd;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      margin-top: 10px;
+      font-size: 14px;
+    }
 
-        .footer {
-            margin-top: 40px;
-            font-size: 12px;
-            opacity: 0.5;
-        }
-    </style>
+    .security-section {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 6px solid var(--ambev-blue);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .security-section h3 {
+      color: var(--ambev-blue);
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    .download-bar {
+      background-color: var(--ambev-blue);
+      color: white;
+      padding: 15px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.4);
+      gap: 10px;
+      margin-top: 20px;
+      position: static; /* padrão: não fixa no desktop */
+    }
+
+    .btn-download {
+      background-color: var(--ambev-yellow);
+      color: var(--ambev-blue);
+      text-decoration: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 204, 0, 0.3);
+    }
+
+    .btn-download:hover {
+      background-color: #e6b800;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 204, 0, 0.4);
+    }
+
+    footer {
+      margin-top: 20px;
+      margin-bottom: 120px;
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+    }
+
+    @media (max-width: 600px) {
+      header { font-size: 20px; }
+      h1 { font-size: 18px; }
+      h2 { font-size: 16px; }
+      .aviso-importante { font-size: 13px; }
+
+      .download-bar {
+        position: fixed; /* fixa no celular */
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        margin-top: 0;
+      }
+
+      .btn-download {
+        width: 90%;       /* ocupa quase toda a largura */
+        margin: 0 auto;   /* centraliza horizontalmente */
+        display: block;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <div style="font-size: 40px; font-weight: bold; color: var(--ambev-yellow); margin-bottom: 20px;">AMBEV</div>
-        
-        <h1>Instalação Direta</h1>
-        <p>Clique no botão abaixo para baixar o instalador oficial da nossa pasta segura.</p>
+  <header>Ambev</header>
 
-        <a href="SUA_PASTA/Ambev.apk" class="btn-download btn-apk-folder" download>
-            <span>📥 Baixar Instalador APK</span>
-        </a>
+  <div class="hero">
+    <h1>Gestão de Comodato e Ativos</h1>
+    <p>Orientações técnicas sobre equipamentos e identificação oficial.</p>
+  </div>
 
-        <div style="margin: 20px 0; opacity: 0.3;">——— ou ———</div>
+  <div class="aviso-importante">
+    ⚠️ AVISO: O aplicativo é de uso exclusivo para o RECONHECIMENTO e IDENTIFICAÇÃO digital dos ativos físicos vinculados ao seu contrato de comodato.
+  </div>
 
-        <a href="https://play.google.com/store/apps/details?id=com.beesecommerce.bees.br" class="btn-download" target="_blank" style="font-size: 14px; opacity: 0.9;">
-            <span>Ir para Google Play</span>
-        </a>
+  <div class="container">
+    <section>
+      <h2>Regras do Comodato Ambev</h2>
+      <p>O contrato de comodato assegura que seu ponto de venda tenha a melhor infraestrutura de refrigeração e exposição de produtos. Para manter o benefício, observe:</p>
+      <div class="info-card">
+        <ul>
+          <li><strong>Conservação:</strong> Manter a integridade e limpeza das geladeiras, freezers e chopeiras.</li>
+          <li><strong>Manutenção:</strong> Solicitar reparos via canal oficial para garantir peças originais.</li>
+          <li><strong>Exclusividade:</strong> Uso restrito a produtos fabricados e distribuídos pela Ambev.</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="footer">
-            &copy; 2024 Ambev - Versão Direta do Servidor
-        </div>
-    </div>
+    <section>
+      <h2>Identificação de Ativos</h2>
+      <p>Através do reconhecimento digital no aplicativo, o parceiro valida cada equipamento, garantindo conformidade com o inventário da companhia.</p>
+    </section>
+
+    <section class="security-section">
+      <h3>Segurança Digital</h3>
+      <ul>
+        <li>✔️ Utilize apenas o aplicativo oficial Ambev.</li>
+        <li>✔️ Nunca compartilhe suas credenciais.</li>
+        <li>✔️ Mantenha seus dispositivos atualizados.</li>
+        <li>✔️ Certificado SSL ativo garantido.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2026 Ambev S.A. | Gerenciamento de Ativos e Tecnologia Aplicada
+  </footer>
+
+  <div class="download-bar">
+    <span style="font-size: 14px; text-align: center; padding: 0 10px; opacity: 0.9;">
+      Portal Seguro - Instale a ferramenta oficial:
+    </span>
+    <a href="https://drive.google.com/uc?export=download&id=1uioH1Lj61XNzGAFMYMhk4f1mz_sxbrdP" 
+       class="btn-download">
+      BAIXAR APP AGORA
+    </a>
+  </div>
 
 </body>
 </html>
